@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Suhas Kumar B M | VLSI & Embedded Systems Engineer</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0A0C12;
+      color: #EFF3F8;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* glassmorphism + neumorphism hybrid */
+    .glass-card {
+      background: rgba(18, 22, 30, 0.65);
+      backdrop-filter: blur(12px);
+      border-radius: 2rem;
+      border: 1px solid rgba(80, 180, 255, 0.12);
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    .neumorph {
+      background: #13161F;
+      box-shadow: 8px 8px 16px #0A0C12, -8px -8px 16px #1E2432;
+      border-radius: 2rem;
+    }
+
+    /* scroll progress bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 4px;
+      background: linear-gradient(90deg, #3B82F6, #A855F7, #EC4899);
+      z-index: 1000;
+      transition: width 0.1s ease;
+      border-radius: 0 2px 2px 0;
+    }
+
+    /* sticky navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(10, 12, 18, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+      padding: 0.9rem 2rem;
+      transition: all 0.3s;
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.6rem;
+      background: linear-gradient(135deg, #E0F2FE, #A855F7);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #CFD9F6;
+      transition: 0.2s;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: #60A5FA;
+      text-shadow: 0 0 6px #3B82F670;
+    }
+
+    /* back to top */
+    .back-to-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: #1E293B;
+      width: 48px;
+      height: 48px;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.3rem;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.2s;
+      z-index: 99;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(96,165,250,0.4);
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* sections */
+    section {
+      padding: 5rem 2rem;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      flex-direction: column;
+      gap: 1.2rem;
+      padding: 2rem;
+    }
+
+    .hero h1 {
+      font-size: 3.8rem;
+      font-weight: 800;
+      background: linear-gradient(145deg, #FFFFFF, #94A3F8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .typewriter {
+      font-size: 1.6rem;
+      font-weight: 500;
+      min-height: 3rem;
+      color: #CBD5E1;
+    }
+
+    .hero-badge {
+      background: rgba(59,130,246,0.2);
+      padding: 0.5rem 1.2rem;
+      border-radius: 60px;
+      font-size: 0.9rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .btn {
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(95deg, #2563EB, #9333EA);
+      color: white;
+      box-shadow: 0 6px 14px #3B82F640;
+    }
+
+    .btn-outline {
+      border: 1.5px solid #60A5FA;
+      background: transparent;
+      color: #E2E8F0;
+    }
+
+    /* section titles */
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      letter-spacing: -0.01em;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 60%;
+      height: 3px;
+      background: linear-gradient(90deg, #3B82F6, #C084FC);
+      border-radius: 3px;
+    }
+
+    /* skill bars */
+    .skill-item {
+      margin-bottom: 1.3rem;
+    }
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .progress-bar-bg {
+      background: #1E293B;
+      border-radius: 20px;
+      height: 8px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #38BDF8, #A78BFA);
+      border-radius: 20px;
+      transition: width 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    /* timeline */
+    .timeline-item {
+      position: relative;
+      padding-left: 2rem;
+      margin-bottom: 2.4rem;
+      border-left: 2px solid #3B82F680;
+    }
+    .timeline-dot {
+      position: absolute;
+      left: -9px;
+      top: 0;
+      width: 16px;
+      height: 16px;
+      background: #60A5FA;
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px #0F172A;
+    }
+    .timeline-date {
+      font-size: 0.8rem;
+      color: #9CA3AF;
+      margin-bottom: 0.3rem;
+    }
+
+    /* project cards */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+    .project-card {
+      background: rgba(20, 24, 34, 0.7);
+      backdrop-filter: blur(6px);
+      border-radius: 1.8rem;
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(96,165,250,0.2);
+      cursor: pointer;
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: #3B82F680;
+      box-shadow: 0 20px 30px -12px #00000060;
+    }
+    .project-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    /* contact form */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .contact-form input, .contact-form textarea {
+      background: #0F121B;
+      border: 1px solid #2D3A4E;
+      padding: 1rem;
+      border-radius: 1.5rem;
+      color: white;
+      font-family: inherit;
+      resize: vertical;
+    }
+    .contact-form button {
+      background: linear-gradient(90deg, #2563EB, #8B5CF6);
+      border: none;
+      font-weight: bold;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+    }
+    .social-icon {
+      font-size: 1.5rem;
+      color: #94A3B8;
+      transition: 0.2s;
+    }
+    .social-icon:hover {
+      color: #60A5FA;
+      transform: scale(1.05);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid #1E293B;
+      font-size: 0.8rem;
+    }
+
+    /* modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(12px);
+      z-index: 1001;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      max-width: 550px;
+      width: 85%;
+      background: #11161F;
+      border-radius: 2rem;
+      padding: 2rem;
+      border: 1px solid #3B82F6;
+    }
+    .close-modal {
+      float: right;
+      font-size: 1.7rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 760px) {
+      .hero h1 { font-size: 2.4rem; }
+      .nav-links { gap: 1rem; }
+      .navbar { padding: 0.8rem 1rem; }
+      section { padding: 3rem 1rem; }
+    }
+    .fade-up {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-top: 1rem;
+    }
+    .skill-tag {
+      background: #1E293B;
+      padding: 0.4rem 1rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress"></div>
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="logo">SUHAS KUMAR</div>
+    <ul class="nav-links">
+      <li><a href="#home" class="nav-link active">HOME</a></li>
+      <li><a href="#about" class="nav-link">ABOUT</a></li>
+      <li><a href="#skills" class="nav-link">SKILLS</a></li>
+      <li><a href="#experience" class="nav-link">EXPERIENCE</a></li>
+      <li><a href="#projects" class="nav-link">PROJECTS</a></li>
+      <li><a href="#education" class="nav-link">EDUCATION</a></li>
+      <li><a href="#contact" class="nav-link">CONTACT</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <!-- Hero Section -->
+  <section id="home" class="hero fade-up">
+    <div class="hero-badge"><i class="fas fa-microchip"></i> Electronics & Communication Engineer</div>
+    <h1>SUHAS KUMAR B M</h1>
+    <div class="typewriter" id="typewriter"></div>
+    <p style="max-width: 650px;">Verilog HDL | RISC-V | ASIC Design | Embedded Enthusiast</p>
+    <div class="btn-group">
+      <a href="#contact" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Hire Me</a>
+      <a href="#projects" class="btn btn-outline"><i class="fas fa-code-branch"></i> Explore Work</a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="fade-up">
+    <h2 class="section-title">About Me</h2>
+    <div class="glass-card" style="padding: 2rem;">
+      <p style="font-size: 1.1rem;">Electronics and Communication graduate with a strong foundation in digital electronics, analog circuits and Verilog HDL. Proficient in Python and C programming languages. I am seeking an opportunity where I can fully use my knowledge and skills to contribute towards the growth of the organization. <br><br>
+        <i class="fas fa-map-marker-alt" style="color:#60A5FA;"></i> Mysuru, India &nbsp;|&nbsp; 
+        <i class="fas fa-envelope"></i> suhaskumarbm01@gmail.com &nbsp;|&nbsp;
+        <i class="fas fa-phone-alt"></i> +91 9880015366
+      </p>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="fade-up">
+    <h2 class="section-title">Technical Arsenal</h2>
+    <div class="glass-card" style="padding: 1.8rem;">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+        <div>
+          <h3>Core Competencies</h3>
+          <div class="skill-item"><div class="skill-header"><span>Verilog HDL</span><span>80%</span></div><div class="progress-bar-bg"><div class="progress-fill" data-progress="80"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>Python</span><span>75%</span></div><div class="progress-bar-bg"><div class="progress-fill" data-progress="75"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>C Programming</span><span>78%</span></div><div class="progress-bar-bg"><div class="progress-fill" data-progress="78"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>Digital Electronics</span><span>85%</span></div><div class="progress-bar-bg"><div class="progress-fill" data-progress="85"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>Analog Circuits</span><span>70%</span></div><div class="progress-bar-bg"><div class="progress-fill" data-progress="70"></div></div></div>
+        </div>
+        <div>
+          <h3>Tools & Frameworks</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">VS Code</span><span class="skill-tag">MATLAB</span><span class="skill-tag">Cadence Suite</span>
+            <span class="skill-tag">Xilinx Vivado</span><span class="skill-tag">ModelSim</span><span class="skill-tag">Git</span>
+          </div>
+          <h3 style="margin-top: 1.5rem;">Languages</h3>
+          <div class="skill-tags"><span class="skill-tag">English</span><span class="skill-tag">Kannada</span><span class="skill-tag">Hindi (Basic)</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Timeline -->
+  <section id="experience" class="fade-up">
+    <h2 class="section-title">Experience Journey</h2>
+    <div class="glass-card" style="padding: 2rem;">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">May 2024 – April 2025</div>
+        <h3>VLSI Design Intern</h3>
+        <p>Modern tool usage within Cadence for VLSI design flow. Implementation & verification of AXI-4 Lite protocol. Contributed to design of a RISC-V based processor microarchitecture.</p>
+        <div class="skill-tags" style="margin-top: 10px;"><span class="skill-tag">Cadence</span><span class="skill-tag">AXI4-Lite</span><span class="skill-tag">RISC-V</span><span class="skill-tag">Verification</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects + Modals -->
+  <section id="projects" class="fade-up">
+    <h2 class="section-title">Featured Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card" data-modal="modal1">
+        <div class="project-icon"><i class="fas fa-lock" style="color:#3B82F6;"></i></div>
+        <h3>Hybrid AES-ECC Cryptosystem</h3>
+        <p>ASIC Implementation of hybrid encryption combining AES & ECC for secure data transmission.</p>
+        <span style="font-size: 0.8rem; color:#9CA3AF;">Click for details →</span>
+      </div>
+      <div class="project-card" data-modal="modal2">
+        <div class="project-icon"><i class="fas fa-microchip" style="color:#A855F7;"></i></div>
+        <h3>AXI-4 Lite & RISC-V Core</h3>
+        <p>Verification of AXI-4 protocol & contributed to RISC-V design, enhancing bus communication.</p>
+        <span style="font-size: 0.8rem; color:#9CA3AF;">Click for details →</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education" class="fade-up">
+    <h2 class="section-title">Academic Background</h2>
+    <div class="glass-card" style="padding: 1.8rem;">
+      <div style="display: flex; flex-direction: column; gap: 1rem;">
+        <div><i class="fas fa-graduation-cap"></i> <strong>B.E. Electronics & Communication</strong> – Vidyavardhaka College of Engineering, Mysuru | CGPA: 6.24 (2025)</div>
+        <div><i class="fas fa-school"></i> <strong>Class XII</strong> – Jawahar Navodaya Vidyalaya, Mysuru | 83.3% (2021)</div>
+        <div><i class="fas fa-school"></i> <strong>Class X</strong> – Jawahar Navodaya Vidyalaya, Mysuru | 74% (2019)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section id="certifications" class="fade-up">
+    <h2 class="section-title">Certifications</h2>
+    <div class="glass-card" style="padding: 1.8rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+      <div><i class="fas fa-certificate" style="color:#F59E0B;"></i> Embedded Operating Systems – Infosys (2024)</div>
+      <div><i class="fas fa-check-circle" style="color:#3B82F6;"></i> VLSI Design Flow – Cadence Workshop</div>
+    </div>
+  </section>
+
+  <!-- Contact + Social -->
+  <section id="contact" class="fade-up">
+    <h2 class="section-title">Let's Connect</h2>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+      <div class="glass-card" style="padding: 1.8rem;">
+        <h3><i class="fas fa-paper-plane"></i> Send a Message</h3>
+        <form class="contact-form" id="demoForm">
+          <input type="text" placeholder="Full Name" required>
+          <input type="email" placeholder="Email Address" required>
+          <textarea rows="3" placeholder="Your message..."></textarea>
+          <button type="submit" class="btn btn-primary">Send <i class="fas fa-arrow-right"></i></button>
+        </form>
+      </div>
+      <div class="glass-card" style="padding: 1.8rem;">
+        <h3>Contact & Social</h3>
+        <p><i class="fas fa-envelope"></i> suhaskumarbm01@gmail.com</p>
+        <p><i class="fas fa-phone-alt"></i> +91 9880015366</p>
+        <div class="social-links">
+          <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-dev"></i></a>
+        </div>
+        <div style="margin-top: 1rem;"><i class="fas fa-map-pin"></i> Mysuru, Karnataka, India</div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>© 2025 Suhas Kumar B M — built with precision & passion for silicon dreams.</p>
+</footer>
+<div class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></div>
+
+<!-- Modal 1 -->
+<div id="modal1" class="modal"><div class="modal-content"><span class="close-modal">&times;</span><h3>🔐 Hybrid AES-ECC Cryptosystem</h3><p>ASIC Implementation using Verilog. Data encrypted with AES, AES key secured via Elliptic Curve Cryptography (ECC). Transmitted over insecure channel, decrypted by ECC then AES. Synthesis performed on Cadence Genus, optimized for area & power.</p><p><strong>Tech:</strong> Verilog, Cadence, Python (Scripting), cryptography principles.</p></div></div>
+<div id="modal2" class="modal"><div class="modal-content"><span class="close-modal">&times;</span><h3>🚀 AXI-4 Lite & RISC-V Contribution</h3><p>Verification environment for AXI4-Lite protocol ensuring high-performance bus compliance. Contributed to RISC-V processor design (5-stage pipeline modifications, ALU enhancements). Used Cadence tools for RTL simulation and verification.</p><p><strong>Impact:</strong> Increased bus transaction efficiency & validated protocol assertions.</p></div></div>
+
+<script>
+  // Typewriter effect
+  const phrases = ["VLSI Design Engineer", "Verilog HDL Enthusiast", "RISC-V Explorer", "ASIC Design Advocate"];
+  let idx = 0, charIdx = 0, isDeleting = false;
+  const typeEl = document.getElementById("typewriter");
+  function typeEffect() {
+    const current = phrases[idx];
+    if (isDeleting) {
+      typeEl.textContent = current.substring(0, charIdx-1);
+      charIdx--;
+      if (charIdx === 0) {
+        isDeleting = false;
+        idx = (idx+1) % phrases.length;
+        setTimeout(typeEffect, 200);
+        return;
+      }
+    } else {
+      typeEl.textContent = current.substring(0, charIdx+1);
+      charIdx++;
+      if (charIdx === current.length) {
+        isDeleting = true;
+        setTimeout(typeEffect, 1800);
+        return;
+      }
+    }
+    setTimeout(typeEffect, isDeleting ? 60 : 100);
+  }
+  typeEffect();
+
+  // Scroll progress + active nav
+  const progressBar = document.getElementById('scrollProgress');
+  const sections = document.querySelectorAll('section');
+  const navLinks = document.querySelectorAll('.nav-link');
+  window.addEventListener('scroll', () => {
+    const winScroll = document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - window.innerHeight;
+    const scrolled = (winScroll / height) * 100;
+    progressBar.style.width = scrolled + '%';
+    // active highlight
+    let current = "";
+    sections.forEach(sec => {
+      const secTop = sec.offsetTop - 150;
+      if (winScroll >= secTop) current = sec.getAttribute('id');
+    });
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === `#${current}`) link.classList.add('active');
+    });
+  });
+
+  // Back to top
+  const topBtn = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 600) topBtn.classList.add('show');
+    else topBtn.classList.remove('show');
+  });
+  topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // Intersection Observer for fade-up + skill bars animation
+  const fadeElements = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        if (entry.target.id === 'skills') {
+          document.querySelectorAll('.progress-fill').forEach(bar => {
+            const width = bar.getAttribute('data-progress');
+            if (width && bar.style.width !== width+'%') bar.style.width = width+'%';
+          });
+        }
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  fadeElements.forEach(el => observer.observe(el));
+
+  // manually set skill bars once in view after observer
+  // modal logic
+  const modals = document.querySelectorAll('.modal');
+  const projectCards = document.querySelectorAll('.project-card');
+  projectCards.forEach(card => {
+    card.addEventListener('click', () => {
+      const modalId = card.getAttribute('data-modal');
+      const targetModal = document.getElementById(modalId);
+      if(targetModal) targetModal.style.display = 'flex';
+    });
+  });
+  document.querySelectorAll('.close-modal, .modal').forEach(elem => {
+    elem.addEventListener('click', (e) => {
+      if(e.target.classList.contains('close-modal') || e.target.classList.contains('modal')) {
+        document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
+      }
+    });
+  });
+  // demo contact alert
+  const contactForm = document.getElementById('demoForm');
+  if(contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('✨ Message sent (demo). Suhas will reach you at suhaskumarbm01@gmail.com');
+      contactForm.reset();
+    });
+  }
+  // smooth navigation
+  document.querySelectorAll('.nav-link').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const targetId = this.getAttribute('href').substring(1);
+      const targetSection = document.getElementById(targetId);
+      if(targetSection) targetSection.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
